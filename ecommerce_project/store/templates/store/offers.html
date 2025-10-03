@@ -1,0 +1,22 @@
+{% extends 'store/base.html' %}
+{% load static %}
+{% block content %}
+<h2 class="mb-4">Active Offers</h2>
+<div class="row">
+    {% for offer in offers %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 border-warning">
+            <div class="card-body text-center">
+                <h5 class="card-title text-warning">{{ offer.title }}</h5>
+                <p class="card-text">{{ offer.description }}</p>
+                <p class="text-danger">Discount: {{ offer.discount_percent }}%</p>
+                <p>Product: <a href="{% url 'product_detail' offer.product.id %}">{{ offer.product.name }}</a></p>
+                <a href="{% url 'add_to_cart' offer.product.id %}" class="btn btn-primary mt-2">Add to Cart</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No active offers!</p>
+    {% endfor %}
+</div>
+{% endblock %}
